@@ -5,6 +5,7 @@ export enum WorkflowActionType {
   Removal = 2,
   Email = 3,
   Webhook = 4,
+  Deletion = 5,
 }
 
 export interface WorkflowActionEmail extends ObjectWithId {
@@ -32,6 +33,8 @@ export interface WorkflowActionWebhook extends ObjectWithId {
 
   include_document?: boolean
 }
+
+export interface WorkflowActionDeletion extends ObjectWithId {}
 
 export interface WorkflowAction extends ObjectWithId {
   type: WorkflowActionType
@@ -97,4 +100,6 @@ export interface WorkflowAction extends ObjectWithId {
   email?: WorkflowActionEmail
 
   webhook?: WorkflowActionWebhook
+
+  deletion?: WorkflowActionDeletion
 }
